@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Карина, с 19-летием! — от Ильмира</title>
+
+  <style>
+    :root{
+      --bg1:#070A1A;
+      --bg2:#0B1B3B;
+      --glass: rgba(255,255,255,.10);
+      --glass2: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.18);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+
+      --pink:#ff4fd8;
+      --blue:#52d3ff;
+      --gold:#ffd166;
+      --mint:#4dffb5;
+
+      --shadow: 0 30px 90px rgba(0,0,0,.55);
+      --radius: 26px;
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      overflow-x:hidden;
+      background:
+        radial-gradient(1200px 800px at 18% 18%, rgba(255,79,216,.20), transparent 60%),
+        radial-gradient(900px 700px at 80% 22%, rgba(82,211,255,.18), transparent 60%),
+        radial-gradient(1100px 900px at 55% 95%, rgba(77,255,181,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    .orb{
+      position:fixed;
+      border-radius:999px;
+      filter: blur(35px);
+      opacity:.55;
+      pointer-events:none;
+      transform: translate3d(0,0,0);
+      mix-blend-mode: screen;
+    }
+    .orb.one{ width:420px; height:420px; left:-120px; top:60px; background: rgba(255,79,216,.42); }
+    .orb.two{ width:520px; height:520px; right:-180px; top:120px; background: rgba(82,211,255,.35); }
+    .orb.three{ width:520px; height:520px; left:20%; bottom:-220px; background: rgba(77,255,181,.22); }
+
+    .wrap{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:28px 18px 40px;
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      width:min(980px, 95vw);
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, var(--glass), var(--glass2));
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .grid{
+      position:absolute;
+      inset:-2px;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px) 0 0/32px 32px,
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px) 0 0/32px 32px;
+      mask-image: radial-gradient(circle at 30% 18%, rgba(0,0,0,1) 0 45%, rgba(0,0,0,.2) 65%, rgba(0,0,0,0) 80%);
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    .neon{
+      position:absolute;
+      inset:-40% -30%;
+      background:
+        conic-gradient(from 180deg at 50% 50%,
+          rgba(255,79,216,.0),
+          rgba(255,79,216,.40),
+          rgba(82,211,255,.35),
+          rgba(255,209,102,.25),
+          rgba(77,255,181,.30),
+          rgba(255,79,216,.0)
+        );
+      filter: blur(50px);
+      opacity:.45;
+      pointer-events:none;
+      transform: translateZ(0);
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+    @keyframes floatGlow{
+      0%,100%{ transform: translate3d(-1%, -1%, 0) rotate(-8deg); }
+      50%{ transform: translate3d(1%, 1%, 0) rotate(10deg); }
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:20px;
+      padding:34px;
+      position:relative;
+    }
+    @media (max-width: 860px){
+      .content{ grid-template-columns:1fr; padding:24px; }
+    }
+
+    .badgeRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:16px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.16);
+      color: rgba(255,255,255,.85);
+      font-weight:650;
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    .dot{ width:10px; height:10px; border-radius:50%; background: var(--pink); box-shadow: 0 0 18px rgba(255,79,216,.55); }
+    .dot.blue{ background:var(--blue); box-shadow: 0 0 18px rgba(82,211,255,.55); }
+    .dot.gold{ background:var(--gold); box-shadow: 0 0 18px rgba(255,209,102,.45); }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(30px, 4.6vw, 56px);
+      line-height:1.02;
+      letter-spacing:-.6px;
+    }
+    .name{
+      background: linear-gradient(90deg, rgba(255,79,216,1), rgba(82,211,255,1), rgba(255,209,102,1));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .sub{
+      margin:0 0 20px;
+      color:var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+      max-width: 62ch;
+    }
+
+    .paper{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.14);
+      padding:16px 16px;
+      margin: 14px 0 18px;
+    }
+    .msg{ margin:0; font-size: 17px; line-height:1.7; color: rgba(255,255,255,.88); }
+    .msg + .msg{ margin-top:10px; }
+    .hl{
+      padding:2px 10px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(255,79,216,.22), rgba(82,211,255,.18));
+      border:1px solid rgba(255,255,255,.14);
+      white-space:nowrap;
+    }
+
+    .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top: 10px; }
+
+    button{
+      appearance:none;
+      border:0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      position:relative;
+      overflow:hidden;
+    }
+    .btnPrimary{
+      color:#0c0c12;
+      background: linear-gradient(90deg, var(--pink), var(--blue), var(--gold));
+      box-shadow: 0 14px 40px rgba(255,79,216,.18);
+    }
+    .btnPrimary:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    .btnPrimary:active{ transform: translateY(0px) scale(.99); }
+    .btnGhost{
+      color: rgba(255,255,255,.88);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .signature{ margin-top:16px; color: rgba(255,255,255,.78); font-weight:650; }
+    .signature b{ color: rgba(255,255,255,.92); }
+
+    .poster{
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.16);
+      background:
+        radial-gradient(500px 300px at 30% 20%, rgba(255,79,216,.18), transparent 60%),
+        radial-gradient(500px 300px at 80% 30%, rgba(82,211,255,.16), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.10));
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+      min-height: 320px;
+    }
+    .posterTop{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom: 14px; }
+    .chip{
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.14);
+      font-weight:800;
+      letter-spacing:.3px;
+      color: rgba(255,255,255,.9);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .count{ font-size: 13px; color: rgba(255,255,255,.75); margin-top:2px; }
+    .bigNumber{
+      font-size: clamp(62px, 8.8vw, 110px);
+      font-weight: 900;
+      line-height: .9;
+      margin: 8px 0 0;
+      letter-spacing: -2px;
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.45));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .posterText{ margin: 12px 0 0; color: rgba(255,255,255,.80); line-height: 1.7; font-size: 15.5px; }
+    .divider{ height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); margin: 14px 0; }
+
+    canvas#fx{
+      position:fixed;
+      inset:0;
+      z-index: 2;
+      pointer-events:none;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.35);
+      color: rgba(255,255,255,.85);
+      font-weight:650;
+      font-size: 13px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .toast.show{ opacity:1; transform: translateX(-50%) translateY(-2px); }
+
+    .popperFx{
+      position:fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 220px;
+      height: 220px;
+      z-index: 5;
+      pointer-events:none;
+      opacity:0;
+      transform: translate3d(140px, 140px, 0) rotate(-18deg) scale(.92);
+      filter: drop-shadow(0 22px 55px rgba(0,0,0,.55));
+      will-change: transform, opacity;
+    }
+
+    .popperFx.show{
+      opacity:1;
+      animation: popperFlyIn .55s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    @keyframes popperFlyIn{
+      from{ transform: translate3d(160px, 160px, 0) rotate(-28deg) scale(.85); opacity:0; }
+      to  { transform: translate3d(0px, 0px, 0) rotate(-18deg) scale(1); opacity:1; }
+    }
+
+    .popperFx.shoot .cap{
+      animation: capKick .48s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    @keyframes capKick{
+      0%{ transform: translate3d(0,0,0) rotate(0deg); }
+      40%{ transform: translate3d(-10px,-10px,0) rotate(-14deg); }
+      100%{ transform: translate3d(-8px,-6px,0) rotate(-10deg); }
+    }
+
+    .popperFx.hide{
+      opacity:0;
+      transition: opacity .25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .neon{ animation:none; }
+      button{ transition:none; }
+      .popperFx.show{ animation:none; opacity:1; transform:none; }
+      .popperFx.shoot .cap{ animation:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="popperFx" id="popper" aria-hidden="true">
+    <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M82 62c28 6 52 22 68 44" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M64 64c14 10 26 24 34 40" stroke="rgba(82,211,255,.35)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="130" cy="72" r="6" fill="rgba(255,209,102,.85)"/>
+      <circle cx="152" cy="88" r="5" fill="rgba(255,79,216,.85)"/>
+      <circle cx="110" cy="86" r="4.5" fill="rgba(77,255,181,.85)"/>
+
+      <path d="M42 162c56-66 110-92 154-97 10-1 18 7 16 17l-11 63c-2 12-12 20-24 20H84c-18 0-35-7-42-3z"
+            fill="url(#cone)" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+
+      <path d="M70 160c26-45 64-73 116-88" stroke="rgba(255,255,255,.18)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M96 166c24-55 60-84 104-97" stroke="rgba(0,0,0,.18)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+
+      <g class="cap">
+        <path d="M38 166c22-18 48-32 78-40l10 28c-26 10-52 20-78 26-6 1-10-5-10-14z"
+              fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+        <path d="M52 170c18-12 40-22 64-28" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <path d="M114 126l12 30" stroke="rgba(255,209,102,.55)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M106 130l12 30" stroke="rgba(82,211,255,.45)" stroke-width="6" stroke-linecap="round"/>
+
+      <defs>
+        <linearGradient id="cone" x1="30" y1="90" x2="210" y2="180" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ff4fd8" stop-opacity=".92"/>
+          <stop offset=".55" stop-color="#52d3ff" stop-opacity=".86"/>
+          <stop offset="1" stop-color="#ffd166" stop-opacity=".88"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <main class="wrap">
+    <section class="card" role="article" aria-label="Поздравление для Карины с 19-летием от Ильмира">
+      <div class="grid" aria-hidden="true"></div>
+      <div class="neon" aria-hidden="true"></div>
+
+      <div class="content">
+        <div>
+          <div class="badgeRow">
+            <span class="badge"><span class="dot"></span> День рождения</span>
+            <span class="badge"><span class="dot blue"></span> Карина</span>
+            <span class="badge"><span class="dot gold"></span> 19 лет</span>
+          </div>
+
+          <h1><span class="name">Карина</span>, с 19-летием!</h1>
+          <p class="sub">
+            Ты — человек, рядом с которым теплее. Пусть в новом году жизни будет больше лёгкости,
+            радости и уверенности в себе. А я, как брат, всегда рядом — поддержать, помочь и просто
+            посмеяться вместе.
+          </p>
+
+          <div class="paper">
+            <p class="msg">
+              Желаю тебе <span class="hl">здоровья</span>, <span class="hl">счастья</span> и
+              <span class="hl">вдохновения</span> — чтобы силы были на всё, что ты хочешь.
+            </p>
+            <p class="msg">
+              Пусть рядом будут люди, которые искренне любят, ценят и поддерживают.
+              Пусть мечты становятся целями, цели — планами, а планы — результатами.
+            </p>
+            <p class="msg">
+              И пусть каждый день приносит что-то хорошее: приятные новости, тёплые встречи,
+              удачные возможности и ощущение “я на своём месте”.
+            </p>
+          </div>
+
+          <div class="actions">
+            <button class="btnPrimary" id="btnCelebrate" type="button">Запустить конфетти</button>
+            <button class="btnGhost" id="btnWish" type="button">Открыть пожелание</button>
+            <button class="btnGhost" id="btnCopy" type="button">Скопировать текст</button>
+          </div>
+
+          <div class="signature">— Твой брат, <b>Ильмир</b></div>
+        </div>
+
+        <aside class="poster" aria-label="Мини-постер">
+          <div class="posterTop">
+            <div>
+              <div class="chip">Сегодня твой день</div>
+              <div class="count" id="countText">Нажми «Запустить конфетти»</div>
+            </div>
+            <div class="chip" title="Сделано с любовью">✨</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="bigNumber" aria-label="19">19</div>
+          <p class="posterText">
+            В 19 всё только начинается: новые люди, сильные решения, красивые мечты и большие цели.
+            Пусть этот год будет ярким — но спокойным внутри.
+          </p>
+
+          <div class="divider"></div>
+
+          <p class="posterText" id="quote">
+            «Пусть удача будет привычкой, а счастье — твоим состоянием по умолчанию».
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (sel, root=document) => root.querySelector(sel);
+
+    function toast(msg){
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(()=> t.classList.remove("show"), 2200);
+    }
+
+    function tryVibrate(pattern = [25, 30, 45]) {
+      try {
+        if ("vibrate" in navigator) {
+          navigator.vibrate(pattern);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    const plainText =
+`Карина, с 19-летием!
+
+Желаю тебе здоровья, счастья и вдохновения — чтобы силы были на всё, что ты хочешь.
+Пусть рядом будут люди, которые искренне любят, ценят и поддерживают.
+Пусть мечты становятся целями, цели — планами, а планы — результатами.
+Пусть каждый день приносит хорошие новости, тёплые встречи и удачные возможности.
+
+— Твой брат, Ильмир`;
+
+    $("#btnWish").addEventListener("click", () => {
+      const wishes = [
+        "Пусть в твоей жизни будет больше поводов гордиться собой — каждый месяц, каждую неделю, каждый день.",
+        "Пусть деньги приходят легко, а уходят — только на приятное и нужное.",
+        "Пусть тебя окружают люди, рядом с которыми ты можешь быть собой на 100%.",
+        "Пусть мечты не пугают масштабом — ты справишься.",
+        "Пусть любовь к себе станет твоей самой сильной привычкой."
+      ];
+      $("#quote").textContent = "«" + wishes[(Math.random()*wishes.length)|0] + "»";
+      toast("Новое пожелание готово");
+    });
+
+    $("#btnCopy").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(plainText);
+        toast("Текст скопирован");
+      }catch(e){
+        const ta = document.createElement("textarea");
+        ta.value = plainText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        toast("Текст скопирован");
+      }
+    });
+
+    const canvas = $("#fx");
+    const ctx = canvas.getContext("2d", { alpha: true });
+
+    let W=0, H=0, DPR=1;
+    function resize(){
+      DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      W = Math.floor(window.innerWidth * DPR);
+      H = Math.floor(window.innerHeight * DPR);
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+    }
+    window.addEventListener("resize", resize, { passive:true });
+    resize();
+
+    const COLORS = [
+      {r:255,g:79,b:216},
+      {r:82,g:211,b:255},
+      {r:255,g:209,b:102},
+      {r:77,g:255,b:181},
+      {r:255,g:255,b:255}
+    ];
+    function rgba(c, a){ return `rgba(${c.r},${c.g},${c.b},${a})`; }
+
+    class Confetto{
+      constructor(x, y, power=1, baseAngle=-Math.PI*0.65){
+        const c = COLORS[(Math.random()*COLORS.length)|0];
+        this.c = c;
+
+        this.x = x; this.y = y;
+
+        const spread = Math.PI/2.6;
+        const a = baseAngle + (Math.random() - 0.5) * spread;
+
+        const speed = (7 + Math.random()*10) * DPR * power;
+        this.vx = Math.cos(a) * speed;
+        this.vy = Math.sin(a) * speed;
+
+        this.g  = (0.24*DPR) * (0.9 + Math.random()*0.9);
+
+        this.w = (6 + Math.random()*10) * DPR;
+        this.h = (6 + Math.random()*14) * DPR;
+        this.rot = Math.random()*Math.PI*2;
+        this.vr = (Math.random()*2 - 1) * 0.22;
+
+        this.life = 0;
+        this.maxLife = 240 + (Math.random()*160)|0;
+
+        this.flip = 0;
+        this.vflip = 0.10 + Math.random()*0.12;
+      }
+
+      step(){
+        this.life++;
+        this.x += this.vx;
+        this.y += this.vy;
+
+        this.vy += this.g;
+        this.vx *= 0.994;
+
+        this.x += Math.sin((this.y / (120*DPR))) * 0.6*DPR;
+
+        this.rot += this.vr;
+        this.flip += this.vflip;
+
+        return this.life < this.maxLife && this.y < H + 140*DPR;
+      }
+
+      draw(){
+        const alpha = Math.max(0, 1 - this.life/this.maxLife);
+        const shine = 0.35 + 0.65*Math.abs(Math.cos(this.flip));
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rot);
+
+        ctx.fillStyle = rgba(this.c, alpha * (0.55 + 0.45*shine));
+        ctx.strokeStyle = rgba({r:255,g:255,b:255}, alpha*0.18);
+        ctx.lineWidth = 1*DPR;
+
+        ctx.beginPath();
+        ctx.roundRect(-this.w/2, -this.h/2, this.w, this.h, 2.6*DPR);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    if(!CanvasRenderingContext2D.prototype.roundRect){
+      CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+        r = Math.min(r, w/2, h/2);
+        this.beginPath();
+        this.moveTo(x+r, y);
+        this.arcTo(x+w, y, x+w, y+h, r);
+        this.arcTo(x+w, y+h, x, y+h, r);
+        this.arcTo(x, y+h, x, y, r);
+        this.arcTo(x, y, x+w, y, r);
+        this.closePath();
+        return this;
+      };
+    }
+
+    let confetti = [];
+    let running = false;
+    let burstCount = 0;
+
+    function start(){
+      if(running) return;
+      running = true;
+      requestAnimationFrame(loop);
+    }
+
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      confetti = confetti.filter(p => {
+        const alive = p.step();
+        p.draw();
+        return alive;
+      });
+      if(confetti.length) requestAnimationFrame(loop);
+      else { running = false; ctx.clearRect(0,0,W,H); }
+    }
+
+    const popper = $("#popper");
+    const btnCelebrate = $("#btnCelebrate");
+
+    const NOZZLE_VB = { x: 122, y: 142 };
+    const VB_SIZE = { w: 220, h: 220 };
+
+    function getNozzleCssPoint(){
+      const r = popper.getBoundingClientRect();
+      const sx = r.width / VB_SIZE.w;
+      const sy = r.height / VB_SIZE.h;
+      return {
+        x: r.left + NOZZLE_VB.x * sx,
+        y: r.top  + NOZZLE_VB.y * sy
+      };
+    }
+
+    function burstFromCssPoint(xCss, yCss, power=1.15, amount=220){
+      const x = xCss * DPR;
+      const y = yCss * DPR;
+      const baseAngle = -Math.PI * 0.72;
+      for(let i=0;i<amount;i++){
+        confetti.push(new Confetto(x, y, power, baseAngle));
+      }
+      burstCount++;
+      $("#countText").textContent = `Хлопушек: ${burstCount}`;
+      start();
+    }
+
+    let busy = false;
+
+    btnCelebrate.addEventListener("click", () => {
+      if(busy) return;
+      busy = true;
+
+      popper.classList.remove("hide");
+      popper.classList.remove("shoot");
+      popper.classList.add("show");
+
+      setTimeout(() => {
+        popper.classList.add("shoot");
+        const p = getNozzleCssPoint();
+
+        tryVibrate([25, 30, 45]);
+
+        burstFromCssPoint(p.x, p.y, 1.2, 260);
+        setTimeout(()=> burstFromCssPoint(p.x+4, p.y+2, 0.95, 140), 220);
+        toast("С днём рождения, Карина!");
+      }, 520);
+
+      setTimeout(() => {
+        popper.classList.add("hide");
+      }, 1200);
+
+      setTimeout(() => {
+        popper.classList.remove("show");
+        popper.classList.remove("shoot");
+        popper.classList.remove("hide");
+        busy = false;
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
